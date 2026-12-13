@@ -6,7 +6,7 @@ name: Release
 #   Dialed-Setup.exe        same name every time, so this link never changes:
 #                            https://github.com/TallTeezSteez/dialed-releases/releases/latest/download/Dialed-Setup.exe
 #   latest.yml + .blockmap   what installed copies read to update themselves
-# The app code is the desktop/ folder of the private airflow-design repo (public edition), read with the SOURCE_TOKEN secret.
+# The app code is the desktop/ folder of the private dialed repo (was airflow-design) (public edition), read with the SOURCE_TOKEN secret.
 # The company app is separate: it stays on the private repo (desktop.yml there).
 # Standard set 16 Nov 2026 (Wyatt: "all set up the same").
 on:
@@ -54,10 +54,10 @@ jobs:
           echo "VERSION=$V" >> "$GITHUB_ENV"
           echo "Releasing $APP $V"
 
-      - name: Get the airflow-design code (private repo, read with the SOURCE_TOKEN secret)
+      - name: Get the Dialed code (private repo, read with the SOURCE_TOKEN secret)
         uses: actions/checkout@v4
         with:
-          repository: TallTeezSteez/airflow-design
+          repository: TallTeezSteez/dialed
           token: ${{ secrets.SOURCE_TOKEN }}
           path: src
 
